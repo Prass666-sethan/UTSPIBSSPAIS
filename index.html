@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>web biodata</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+  <div class="header-container">
+    <img src="metalpais.jpg" alt="Foto Muhammad Faizz Rizantha Ake" class="header-foto">
+    <div class="header-text">
+      <h1>Muhammad Faizz Rizantha Ake</h1>
+      <p>Mahasiswa Sistem Informasi</p>
+    </div>
+  </div>
+</header>
+
+
+  <nav>
+    <ul>
+      <li><a href="#" onclick="showContent('biodata')">Biodata</a></li>
+      <li><a href="#" onclick="showContent('pendidikan')">Pendidikan</a></li>
+      <li><a href="#" onclick="showContent('pengalaman')">Pengalaman</a></li>
+      <li><a href="#" onclick="showContent('keahlian')">Keahlian</a></li>
+      <li><a href="#" onclick="showContent('publikasi')">Publikasi</a></li>
+    </ul>
+  </nav>
+
+  <section id="content">
+    <!-- Konten akan muncul di sini -->
+  </section>
+
+  <aside>
+    <h3>Hobi</h3>
+    <ul>
+      <li>Band</li>
+      <li>Bulu tangkis</li>
+      <li>Pemrograman</li>
+    </ul>
+  </aside>
+
+  <footer>
+    <p>Instagram: @Faizzet_</p>
+    <p>© Copyright 2020. All Rights Reserved</p>
+    <p>Slogan/Keterangan/Informasi Web</p>
+  </footer>
+
+  <script>
+    // Fungsi ganti konten
+    function showContent(type) {
+      let content = "";
+      switch(type) {
+        case 'biodata':
+          content = `
+            <h2>Biodata</h2>
+            <p><strong>NIM:</strong> 2024081043</p>
+            <p><strong>Nama:</strong> [Muhammad Faizz]</p>
+            <p><strong>Agama:</strong> [Islam]</p>
+            <p><strong>Tanggal Lahir:</strong> [06-July-2005]</p>
+            <p><strong>Tempat Lahir:</strong> [Medan]</p>
+          `;
+          break;
+        case 'pendidikan':
+          content = `<h2>Pendidikan</h2><p>SD Al-Musabbihin Medan, SMP Muhammadiyah 03 Medan,SMA Pancabudi Medan, Universitas Pembanguanan Jaya </p>`;
+          break;
+        case 'pengalaman':
+          content = `<h2>Pengalaman</h2><p>CONCORDIA 2025, PRIMA UPJ 2025, GIDHUB 2025,</p>`;
+          break;
+        case 'keahlian':
+          content = `<h2>Keahlian</h2><p>HTML, CSS, JavaScript, dsb.</p>`;
+          break;
+        case 'publikasi':
+          content = `<h2>Publikasi</h2><p>Belum ada / Artikel di blog, dll.</p>`;
+          break;
+      }
+      document.getElementById("content").innerHTML = content;
+    }
+
+    // Tampilkan biodata saat pertama kali
+    window.onload = () => showContent('biodata');
+  </script>
+</body>
+</html>
